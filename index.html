@@ -49,6 +49,21 @@
             width: 1rem;
             border-top: 2px dashed #cbd5e1;
         }
+        .poi-label {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.15);
+            color: #0f172a;
+            font-size: 10px;
+            font-weight: 700;
+            padding: 1px 5px;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+        .poi-label::before {
+            border-top-color: #cbd5e1;
+        }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">

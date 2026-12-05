@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
     // 2. INISIALISASI PETA LEAFLET & GRAF JALAN
     // =========================================================================
     function initMap() {
-        map = L.map("map").setView([-7.2805, 112.7920], 14);
+        map = L.map("map").setView([-7.2835, 112.7945], 15);
 
         L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
             maxZoom: 19,
@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
         baseEdgesLayer.clearLayers();
         baseNodesLayer.clearLayers();
 
-        // Gambar garis jaringan jalan dasar
+        // Gambar garis jaringan jalan dasar agar terlihat jelas di atas peta
         for (const edge of GRAPH_DATA.edges) {
             const fromNode = graph.getNode(edge.from);
             const toNode = graph.getNode(edge.to);
@@ -88,10 +88,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     [toNode.lat, toNode.lng]
                 ],
                 {
-                    color: "#64748b",
-                    weight: 2.5,
-                    opacity: 0.5,
-                    dashArray: "5, 6"
+                    color: "#334155",
+                    weight: 3.5,
+                    opacity: 0.72
                 }
             );
             polyline.bindTooltip(`${edge.roadName} (${edge.weight} km)`, {
@@ -100,21 +99,32 @@ document.addEventListener("DOMContentLoaded", () => {
             polyline.addTo(baseEdgesLayer);
         }
 
-        // Gambar titik simpul yang dapat diklik pengguna
+        // Gambar titik simpul: bedakan Gedung/Landmark (label permanen) dengan Persimpangan Jalan
         for (const node of graph.getAllNodes()) {
+            const isBuilding = node.category !== "Persimpangan";
+
             const circle = L.circleMarker([node.lat, node.lng], {
-                radius: 7,
-                fillColor: "#0f172a",
+                radius: isBuilding ? 8 : 5,
+                fillColor: isBuilding ? "#0284c7" : "#334155",
                 color: "#ffffff",
-                weight: 2,
+                weight: isBuilding ? 2.5 : 1.5,
                 opacity: 1,
-                fillOpacity: 0.9
+                fillOpacity: isBuilding ? 0.95 : 0.85
             });
 
-            circle.bindTooltip(
-                `<div class="text-xs"><strong>${node.name}</strong><br/><span class="text-slate-500">${node.category}</span></div>`,
-                { direction: "top", offset: [0, -6] }
-            );
+            if (isBuilding) {
+                circle.bindTooltip(node.name, {
+                    permanent: true,
+                    direction: "top",
+                    offset: [0, -8],
+                    className: "poi-label"
+                });
+            } else {
+                circle.bindTooltip(
+                    `<div class="text-xs"><strong>${node.name}</strong><br/><span class="text-slate-500">${node.category}</span></div>`,
+                    { direction: "top", offset: [0, -6] }
+                );
+            }
 
             circle.on("click", () => handleNodeClick(node.id));
             circle.addTo(baseNodesLayer);
