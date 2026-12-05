@@ -517,7 +517,9 @@ document.addEventListener("DOMContentLoaded", () => {
         });
 
         // Default pilihan tujuan Dijkstra agar langsung informatif
-        document.getElementById("dijkstra-end-select").value = "terminal_keputih";
+        if (nodes.length > 1) {
+            document.getElementById("dijkstra-end-select").value = nodes[nodes.length - 1].id;
+        }
     }
 
     function renderAdjacencyList() {

@@ -1,224 +1,384 @@
 /**
- * Dataset Graf Jaringan Jalan Nyata: Kampus ITS & Surabaya Timur
- * --------------------------------------------------------------
- * File ini mendefinisikan simpul (lokasi penting & persimpangan) serta
- * sisi/ruas jalan (edge) dua arah dengan bobot jarak nyata dalam kilometer (km).
- *
- * Dimuat menggunakan tag <script> standar agar bebas CORS saat dibuka langsung
- * melalui browser (file://) maupun Live Server.
+ * Dataset Graf Jaringan Jalan Asli OpenStreetMap (Overpass API)
+ * Kawasan Kampus ITS & Surabaya Timur (BBox: -7.2950, 112.7800, -7.2700, 112.8050)
+ * ---------------------------------------------------------------------------------
+ * Total Simpul (Persimpangan & Ujung Jalan): 27
+ * Total Ruas Jalan (Dua Arah): 30
+ * Bobot jarak (weight) dihitung dari geometri koordinat riil OpenStreetMap (km).
  */
 
 const GRAPH_DATA = {
-    nodes: [
-        // --- Kawasan Kampus ITS Sukolilo ---
+    "nodes": [
         {
-            id: "bundaran_its",
-            name: "Bundaran ITS (Gerbang Utama)",
-            category: "Kampus",
-            lat: -7.2784,
-            lng: 112.7905
+            "id": "osm_3010008437",
+            "name": "Simpang Jl. Raya ITS – Jl. Kejawan Putih Tambak",
+            "category": "Persimpangan",
+            "lat": -7.27479,
+            "lng": 112.797775
         },
         {
-            id: "masjid_manarul",
-            name: "Masjid Manarul Ilmi ITS",
-            category: "Kampus",
-            lat: -7.2804,
-            lng: 112.7942
+            "id": "osm_3010007024",
+            "name": "Bundaran ITS (Gerbang Utama)",
+            "category": "Kampus ITS",
+            "lat": -7.279058,
+            "lng": 112.790199
         },
         {
-            id: "perpus_its",
-            name: "Perpustakaan ITS",
-            category: "Kampus",
-            lat: -7.2816,
-            lng: 112.7956
+            "id": "osm_5563476743",
+            "name": "Jl. Raya Mulyosari",
+            "category": "Ujung Ruas Jalan",
+            "lat": -7.267241,
+            "lng": 112.796226
         },
         {
-            id: "tower2_its",
-            name: "Tower 2 ITS (Rektorat)",
-            category: "Kampus",
-            lat: -7.2852,
-            lng: 112.7948
+            "id": "osm_3010008462",
+            "name": "Jl. Kejawan Putih Tambak",
+            "category": "Persimpangan",
+            "lat": -7.275966,
+            "lng": 112.801909
         },
         {
-            id: "teknik_informatika",
-            name: "Dept. Teknik Informatika ITS",
-            category: "Kampus",
-            lat: -7.2797,
-            lng: 112.7974
+            "id": "osm_2938971891",
+            "name": "Simpang Jl. Kejawan Putih – Jl. Kejawan Putih Tambak",
+            "category": "Ujung Ruas Jalan",
+            "lat": -7.276777,
+            "lng": 112.80306
         },
         {
-            id: "asrama_its",
-            name: "Asrama Mahasiswa ITS",
-            category: "Kampus",
-            lat: -7.2836,
-            lng: 112.7985
+            "id": "osm_420401750",
+            "name": "Simpang Jl. Dr. Ir. H. Soekarno (MERR) – Jl. Raya Kertajaya Indah",
+            "category": "Persimpangan",
+            "lat": -7.280503,
+            "lng": 112.780962
         },
         {
-            id: "pens",
-            name: "Politeknik Elektronika Negeri Surabaya (PENS)",
-            category: "Kampus",
-            lat: -7.2758,
-            lng: 112.7938
+            "id": "osm_6419589577",
+            "name": "Simpang Jl. Kejawan Putih – Jl. Laguna Kejawan Putih Tambak",
+            "category": "Persimpangan",
+            "lat": -7.277033,
+            "lng": 112.803436
         },
         {
-            id: "ppns",
-            name: "Politeknik Perkapalan Negeri Surabaya (PPNS)",
-            category: "Kampus",
-            lat: -7.2768,
-            lng: 112.7968
-        },
-
-        // --- Kawasan Keputih & Timur ---
-        {
-            id: "simpang_keputih",
-            name: "Simpang Keputih Tegal",
-            category: "Persimpangan",
-            lat: -7.2882,
-            lng: 112.7972
+            "id": "osm_7024855102",
+            "name": "Jl. Raya Kertajaya Indah",
+            "category": "Ujung Ruas Jalan",
+            "lat": -7.280501,
+            "lng": 112.779838
         },
         {
-            id: "pasar_keputih",
-            name: "Pasar Keputih",
-            category: "Fasilitas Umum",
-            lat: -7.2912,
-            lng: 112.8012
+            "id": "osm_2320320633",
+            "name": "Bundaran ITS (Gerbang Utama) (2)",
+            "category": "Kampus ITS",
+            "lat": -7.279445,
+            "lng": 112.790016
         },
         {
-            id: "terminal_keputih",
-            name: "Terminal Keputih",
-            category: "Fasilitas Umum",
-            lat: -7.2950,
-            lng: 112.8045
+            "id": "osm_6618422400",
+            "name": "Simpang Jl. Raya Kertajaya Indah – Kertajaya Indah Regency",
+            "category": "Persimpangan",
+            "lat": -7.279497,
+            "lng": 112.789602
         },
         {
-            id: "hutan_bambu",
-            name: "Taman Harmoni / Hutan Bambu Keputih",
-            category: "Fasilitas Umum",
-            lat: -7.2932,
-            lng: 112.8065
+            "id": "osm_1362426357",
+            "name": "Kertajaya Indah Regency",
+            "category": "Persimpangan",
+            "lat": -7.28058,
+            "lng": 112.78998
         },
         {
-            id: "pakuwon_city",
-            name: "Pakuwon City Mall (East Coast)",
-            category: "Pusat Belanja",
-            lat: -7.2752,
-            lng: 112.8068
-        },
-
-        // --- Kawasan MERR, Mulyosari & Unair ---
-        {
-            id: "simpang_merr_its",
-            name: "Simpang MERR - Bundaran ITS",
-            category: "Persimpangan",
-            lat: -7.2785,
-            lng: 112.7852
+            "id": "osm_270391759",
+            "name": "Jl. Raya Kertajaya Indah (2)",
+            "category": "Ujung Ruas Jalan",
+            "lat": -7.280621,
+            "lng": 112.772023
         },
         {
-            id: "galaxy_mall",
-            name: "Galaxy Mall Surabaya",
-            category: "Pusat Belanja",
-            lat: -7.2755,
-            lng: 112.7815
+            "id": "osm_1722825317",
+            "name": "Jl. Laguna Kejawan Putih Tambak",
+            "category": "Ujung Ruas Jalan",
+            "lat": -7.278211,
+            "lng": 112.808099
         },
         {
-            id: "kampus_c_unair",
-            name: "Kampus C Universitas Airlangga",
-            category: "Kampus",
-            lat: -7.2695,
-            lng: 112.7845
+            "id": "osm_839668765",
+            "name": "Simpang Jl. Arief Rahman Hakim – Jl. Dr. Ir. H. Soekarno (MERR)",
+            "category": "Persimpangan",
+            "lat": -7.2895,
+            "lng": 112.780706
         },
         {
-            id: "rs_unair",
-            name: "RS Universitas Airlangga",
-            category: "Fasilitas Umum",
-            lat: -7.2698,
-            lng: 112.7818
+            "id": "osm_1722825305",
+            "name": "Jl. Laguna Kejawan Putih Tambak (2)",
+            "category": "Ujung Ruas Jalan",
+            "lat": -7.27758,
+            "lng": 112.807875
         },
         {
-            id: "simpang_mulyosari",
-            name: "Simpang Raya Mulyosari",
-            category: "Persimpangan",
-            lat: -7.2682,
-            lng: 112.7918
-        },
-
-        // --- Kawasan Sukolilo, Gebang & Klampis ---
-        {
-            id: "itk_gebang",
-            name: "Simpang Gebang Putih",
-            category: "Persimpangan",
-            lat: -7.2825,
-            lng: 112.7875
+            "id": "osm_415832047",
+            "name": "Simpang Jl. Dharmahusada Indah I – Jl. Dr. Ir. H. Soekarno (MERR)",
+            "category": "Persimpangan",
+            "lat": -7.272862,
+            "lng": 112.781723
         },
         {
-            id: "simpang_merr_arif",
-            name: "Simpang MERR - Arief Rahman Hakim",
-            category: "Persimpangan",
-            lat: -7.2862,
-            lng: 112.7850
+            "id": "osm_2886429601",
+            "name": "Jl. Arief Rahman Hakim",
+            "category": "Ujung Ruas Jalan",
+            "lat": -7.289538,
+            "lng": 112.779857
         },
         {
-            id: "asrama_haji",
-            name: "Asrama Haji Sukolilo",
-            category: "Fasilitas Umum",
-            lat: -7.2855,
-            lng: 112.7835
+            "id": "osm_415832048",
+            "name": "Jl. Dharmahusada Indah I",
+            "category": "Ujung Ruas Jalan",
+            "lat": -7.27232,
+            "lng": 112.777769
         },
         {
-            id: "simpang_klampis",
-            name: "Simpang Klampis / Arief Rahman Hakim",
-            category: "Persimpangan",
-            lat: -7.2858,
-            lng: 112.7765
+            "id": "osm_1521201290",
+            "name": "Jl. Dr. Ir. H. Soekarno (MERR)",
+            "category": "Ujung Ruas Jalan",
+            "lat": -7.269958,
+            "lng": 112.78208
+        },
+        {
+            "id": "osm_831069661",
+            "name": "Simpang Jl. KH. Ahmad Dahlan – Jl. Kejawan Putih Tambak",
+            "category": "Ujung Ruas Jalan",
+            "lat": -7.283767,
+            "lng": 112.802663
+        },
+        {
+            "id": "osm_5555663681",
+            "name": "Simpang Jl. Arief Rahman Hakim – Kertajaya Indah Regency",
+            "category": "Persimpangan",
+            "lat": -7.29018,
+            "lng": 112.787311
+        },
+        {
+            "id": "osm_3283776997",
+            "name": "Jl. Dr. Ir. H. Soekarno (MERR) (2)",
+            "category": "Ujung Ruas Jalan",
+            "lat": -7.263352,
+            "lng": 112.783152
+        },
+        {
+            "id": "osm_1341344604",
+            "name": "Jl. Dr. Ir. H. Soekarno (MERR) (3)",
+            "category": "Ujung Ruas Jalan",
+            "lat": -7.301237,
+            "lng": 112.781793
+        },
+        {
+            "id": "osm_831069657",
+            "name": "Simpang Jl. KH. Ahmad Dahlan – Jl. Arief Rahman Hakim",
+            "category": "Persimpangan",
+            "lat": -7.29037,
+            "lng": 112.799776
+        },
+        {
+            "id": "osm_4519867371",
+            "name": "Simpang Jl. Keputih Tegal – Jl. Raya Marina Asri",
+            "category": "Persimpangan",
+            "lat": -7.294211,
+            "lng": 112.801633
+        },
+        {
+            "id": "osm_1722835623",
+            "name": "Jl. Raya Marina Asri",
+            "category": "Ujung Ruas Jalan",
+            "lat": -7.294922,
+            "lng": 112.807112
+        },
+        {
+            "id": "osm_1722835630",
+            "name": "Jl. Keputih Tegal",
+            "category": "Ujung Ruas Jalan",
+            "lat": -7.295863,
+            "lng": 112.801404
         }
     ],
-
-    // Setiap edge bersifat dua arah (undirected) dengan bobot jarak dalam km
-    edges: [
-        // Jaringan internal Kampus ITS
-        { from: "bundaran_its", to: "masjid_manarul", weight: 0.48, roadName: "Jl. Raya ITS" },
-        { from: "bundaran_its", to: "pens", weight: 0.49, roadName: "Jl. Raya ITS (Utara)" },
-        { from: "bundaran_its", to: "itk_gebang", weight: 0.58, roadName: "Jl. Gebang Lor" },
-        { from: "masjid_manarul", to: "perpus_its", weight: 0.22, roadName: "Jl. Teknik Kimia ITS" },
-        { from: "masjid_manarul", to: "pens", weight: 0.54, roadName: "Jl. Teknik Elektro ITS" },
-        { from: "pens", to: "ppns", weight: 0.36, roadName: "Jl. Teknik Perkapalan" },
-        { from: "ppns", to: "teknik_informatika", weight: 0.35, roadName: "Jl. Teknik Mesin ITS" },
-        { from: "masjid_manarul", to: "teknik_informatika", weight: 0.38, roadName: "Jl. Teknik Sipil ITS" },
-        { from: "perpus_its", to: "teknik_informatika", weight: 0.31, roadName: "Jl. Teknik Informatika" },
-        { from: "perpus_its", to: "tower2_its", weight: 0.43, roadName: "Jl. Taman Alumni ITS" },
-        { from: "perpus_its", to: "asrama_its", weight: 0.41, roadName: "Jl. Asrama ITS" },
-        { from: "teknik_informatika", to: "asrama_its", weight: 0.47, roadName: "Jl. Lingkungan ITS Timur" },
-        { from: "tower2_its", to: "asrama_its", weight: 0.46, roadName: "Jl. Arief Rahman Hakim (Selatan ITS)" },
-        { from: "tower2_its", to: "itk_gebang", weight: 0.88, roadName: "Jl. Arief Rahman Hakim" },
-
-        // Jaringan Keputih & Timur
-        { from: "tower2_its", to: "simpang_keputih", weight: 0.45, roadName: "Jl. Keputih Tegal" },
-        { from: "asrama_its", to: "simpang_keputih", weight: 0.56, roadName: "Jl. Keputih Timur" },
-        { from: "simpang_keputih", to: "pasar_keputih", weight: 0.58, roadName: "Jl. Raya Keputih" },
-        { from: "pasar_keputih", to: "terminal_keputih", weight: 0.59, roadName: "Jl. Keputih Tegal Timur" },
-        { from: "terminal_keputih", to: "hutan_bambu", weight: 0.32, roadName: "Jl. Keputih Tegal Timur II" },
-        { from: "pasar_keputih", to: "hutan_bambu", weight: 0.65, roadName: "Jl. Bumi Marina Emas" },
-        { from: "teknik_informatika", to: "pakuwon_city", weight: 1.25, roadName: "Jl. Kejawan Putih Tambak" },
-        { from: "asrama_its", to: "pakuwon_city", weight: 1.38, roadName: "Jl. Kejawan Putih Selatan" },
-        { from: "hutan_bambu", to: "pakuwon_city", weight: 2.15, roadName: "Jl. Lingkar Timur Surabaya" },
-
-        // Jaringan MERR, Mulyosari & Unair
-        { from: "bundaran_its", to: "simpang_merr_its", weight: 0.61, roadName: "Jl. Kertajaya Indah Timur" },
-        { from: "simpang_merr_its", to: "galaxy_mall", weight: 0.55, roadName: "Jl. Dharmahusada Indah Timur" },
-        { from: "simpang_merr_its", to: "kampus_c_unair", weight: 1.05, roadName: "Jl. Dr. Ir. H. Soekarno (MERR)" },
-        { from: "galaxy_mall", to: "rs_unair", weight: 0.68, roadName: "Jl. Dharmahusada Indah" },
-        { from: "rs_unair", to: "kampus_c_unair", weight: 0.32, roadName: "Jl. Mulyorejo" },
-        { from: "kampus_c_unair", to: "simpang_mulyosari", weight: 0.85, roadName: "Jl. Raya Mulyosari" },
-        { from: "simpang_mulyosari", to: "pens", weight: 0.92, roadName: "Jl. Raya Sutorejo / Mulyosari" },
-        { from: "simpang_mulyosari", to: "pakuwon_city", weight: 1.88, roadName: "Jl. Raya Laguna KJW" },
-
-        // Jaringan Sukolilo, Gebang & Klampis
-        { from: "itk_gebang", to: "simpang_merr_its", weight: 0.54, roadName: "Jl. Gebang Kidul" },
-        { from: "itk_gebang", to: "simpang_merr_arif", weight: 0.51, roadName: "Jl. Arief Rahman Hakim" },
-        { from: "simpang_merr_its", to: "simpang_merr_arif", weight: 0.87, roadName: "Jl. Dr. Ir. H. Soekarno (MERR)" },
-        { from: "simpang_merr_arif", to: "asrama_haji", weight: 0.21, roadName: "Jl. Manyar Kertoadi" },
-        { from: "asrama_haji", to: "simpang_klampis", weight: 0.81, roadName: "Jl. Arief Rahman Hakim" },
-        { from: "galaxy_mall", to: "simpang_klampis", weight: 1.32, roadName: "Jl. Klampis Jaya" },
-        { from: "simpang_merr_arif", to: "simpang_keputih", weight: 1.42, roadName: "Jl. Semolowaru / Keputih" }
+    "edges": [
+        {
+            "from": "osm_3010008437",
+            "to": "osm_3010007024",
+            "weight": 1.15,
+            "roadName": "Jl. Raya ITS"
+        },
+        {
+            "from": "osm_3010008437",
+            "to": "osm_3010008462",
+            "weight": 0.55,
+            "roadName": "Jl. Kejawan Putih Tambak"
+        },
+        {
+            "from": "osm_3010008437",
+            "to": "osm_5563476743",
+            "weight": 0.84,
+            "roadName": "Jl. Raya Mulyosari"
+        },
+        {
+            "from": "osm_3010007024",
+            "to": "osm_2320320633",
+            "weight": 0.19,
+            "roadName": "Bundaran ITS"
+        },
+        {
+            "from": "osm_3010007024",
+            "to": "osm_420401750",
+            "weight": 1.02,
+            "roadName": "Jl. Raya Kertajaya Indah"
+        },
+        {
+            "from": "osm_3010008462",
+            "to": "osm_2938971891",
+            "weight": 0.15,
+            "roadName": "Jl. Kejawan Putih Tambak"
+        },
+        {
+            "from": "osm_3010008462",
+            "to": "osm_831069661",
+            "weight": 0.87,
+            "roadName": "Jl. Kejawan Putih Tambak"
+        },
+        {
+            "from": "osm_2938971891",
+            "to": "osm_6419589577",
+            "weight": 0.07,
+            "roadName": "Jl. Kejawan Putih"
+        },
+        {
+            "from": "osm_420401750",
+            "to": "osm_3283776997",
+            "weight": 1.93,
+            "roadName": "Jl. Dr. Ir. H. Soekarno (MERR)"
+        },
+        {
+            "from": "osm_420401750",
+            "to": "osm_415832047",
+            "weight": 0.87,
+            "roadName": "Jl. Dr. Ir. H. Soekarno (MERR)"
+        },
+        {
+            "from": "osm_420401750",
+            "to": "osm_7024855102",
+            "weight": 0.12,
+            "roadName": "Jl. Raya Kertajaya Indah"
+        },
+        {
+            "from": "osm_420401750",
+            "to": "osm_6618422400",
+            "weight": 0.97,
+            "roadName": "Jl. Raya Kertajaya Indah"
+        },
+        {
+            "from": "osm_420401750",
+            "to": "osm_839668765",
+            "weight": 0.99,
+            "roadName": "Jl. Dr. Ir. H. Soekarno (MERR)"
+        },
+        {
+            "from": "osm_420401750",
+            "to": "osm_270391759",
+            "weight": 0.99,
+            "roadName": "Jl. Raya Kertajaya Indah"
+        },
+        {
+            "from": "osm_6419589577",
+            "to": "osm_1722825305",
+            "weight": 0.51,
+            "roadName": "Jl. Laguna Kejawan Putih Tambak"
+        },
+        {
+            "from": "osm_6419589577",
+            "to": "osm_1722825317",
+            "weight": 0.56,
+            "roadName": "Jl. Laguna Kejawan Putih Tambak"
+        },
+        {
+            "from": "osm_2320320633",
+            "to": "osm_1362426357",
+            "weight": 0.14,
+            "roadName": "Kertajaya Indah Regency"
+        },
+        {
+            "from": "osm_2320320633",
+            "to": "osm_6618422400",
+            "weight": 0.05,
+            "roadName": "Jl. Raya Kertajaya Indah"
+        },
+        {
+            "from": "osm_6618422400",
+            "to": "osm_1362426357",
+            "weight": 0.14,
+            "roadName": "Kertajaya Indah Regency"
+        },
+        {
+            "from": "osm_1362426357",
+            "to": "osm_5555663681",
+            "weight": 1.14,
+            "roadName": "Kertajaya Indah Regency"
+        },
+        {
+            "from": "osm_839668765",
+            "to": "osm_5555663681",
+            "weight": 0.73,
+            "roadName": "Jl. Arief Rahman Hakim"
+        },
+        {
+            "from": "osm_839668765",
+            "to": "osm_2886429601",
+            "weight": 0.08,
+            "roadName": "Jl. Arief Rahman Hakim"
+        },
+        {
+            "from": "osm_839668765",
+            "to": "osm_1341344604",
+            "weight": 1.31,
+            "roadName": "Jl. Dr. Ir. H. Soekarno (MERR)"
+        },
+        {
+            "from": "osm_415832047",
+            "to": "osm_415832048",
+            "weight": 0.44,
+            "roadName": "Jl. Dharmahusada Indah I"
+        },
+        {
+            "from": "osm_415832047",
+            "to": "osm_1521201290",
+            "weight": 0.32,
+            "roadName": "Jl. Dr. Ir. H. Soekarno (MERR)"
+        },
+        {
+            "from": "osm_831069661",
+            "to": "osm_831069657",
+            "weight": 0.83,
+            "roadName": "Jl. KH. Ahmad Dahlan"
+        },
+        {
+            "from": "osm_5555663681",
+            "to": "osm_831069657",
+            "weight": 1.4,
+            "roadName": "Jl. Arief Rahman Hakim"
+        },
+        {
+            "from": "osm_831069657",
+            "to": "osm_4519867371",
+            "weight": 0.59,
+            "roadName": "Jl. Keputih Tegal"
+        },
+        {
+            "from": "osm_4519867371",
+            "to": "osm_1722835630",
+            "weight": 0.19,
+            "roadName": "Jl. Keputih Tegal"
+        },
+        {
+            "from": "osm_4519867371",
+            "to": "osm_1722835623",
+            "weight": 0.61,
+            "roadName": "Jl. Raya Marina Asri"
+        }
     ]
 };
