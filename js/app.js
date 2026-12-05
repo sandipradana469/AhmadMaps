@@ -78,7 +78,7 @@ document.addEventListener("DOMContentLoaded", () => {
         baseEdgesLayer.clearLayers();
         baseNodesLayer.clearLayers();
 
-        // Gambar garis jaringan jalan dasar agar terlihat jelas di atas peta
+        // Gambar garis jaringan jalan dasar (tipis semi-transparan agar peta tetap bersih)
         for (const edge of GRAPH_DATA.edges) {
             const fromNode = graph.getNode(edge.from);
             const toNode = graph.getNode(edge.to);
@@ -88,9 +88,9 @@ document.addEventListener("DOMContentLoaded", () => {
                     [toNode.lat, toNode.lng]
                 ],
                 {
-                    color: "#334155",
-                    weight: 3.5,
-                    opacity: 0.72
+                    color: "#94a3b8",
+                    weight: 2,
+                    opacity: 0.45
                 }
             );
             polyline.bindTooltip(`${edge.roadName} (${edge.weight} km)`, {
@@ -99,32 +99,23 @@ document.addEventListener("DOMContentLoaded", () => {
             polyline.addTo(baseEdgesLayer);
         }
 
-        // Gambar titik simpul: bedakan Gedung/Landmark (label permanen) dengan Persimpangan Jalan
+        // Gambar titik simpul: tampilkan nama hanya saat hover (permanent: false) agar tidak bertumpuk
         for (const node of graph.getAllNodes()) {
             const isBuilding = node.category !== "Persimpangan";
 
             const circle = L.circleMarker([node.lat, node.lng], {
-                radius: isBuilding ? 8 : 5,
-                fillColor: isBuilding ? "#0284c7" : "#334155",
+                radius: isBuilding ? 7.5 : 4.5,
+                fillColor: isBuilding ? "#0284c7" : "#64748b",
                 color: "#ffffff",
-                weight: isBuilding ? 2.5 : 1.5,
+                weight: isBuilding ? 2 : 1.5,
                 opacity: 1,
-                fillOpacity: isBuilding ? 0.95 : 0.85
+                fillOpacity: isBuilding ? 0.92 : 0.75
             });
 
-            if (isBuilding) {
-                circle.bindTooltip(node.name, {
-                    permanent: true,
-                    direction: "top",
-                    offset: [0, -8],
-                    className: "poi-label"
-                });
-            } else {
-                circle.bindTooltip(
-                    `<div class="text-xs"><strong>${node.name}</strong><br/><span class="text-slate-500">${node.category}</span></div>`,
-                    { direction: "top", offset: [0, -6] }
-                );
-            }
+            circle.bindTooltip(
+                `<div class="text-xs"><strong>${node.name}</strong><br/><span class="text-slate-500">${node.category}</span></div>`,
+                { permanent: false, direction: "top", offset: [0, -6] }
+            );
 
             circle.on("click", () => handleNodeClick(node.id));
             circle.addTo(baseNodesLayer);
@@ -244,7 +235,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 html: `<div class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold border-2 border-white shadow-md whitespace-nowrap -translate-x-1/2 -translate-y-1/2">START</div>`,
                 iconSize: [0, 0]
             });
-            L.marker([node.lat, node.lng], { icon, interactive: false }).addTo(selectedMarkersLayer);
+            const marker = L.marker([node.lat, node.lng], { icon, interactive: false }).addTo(selectedMarkersLayer);
+            marker.bindTooltip(`START: ${node.name}`, {
+                permanent: true,
+                direction: "bottom",
+                offset: [0, 10],
+                className: "poi-label"
+            });
         }
 
         destinationIds.forEach((destId, index) => {
@@ -254,7 +251,13 @@ document.addEventListener("DOMContentLoaded", () => {
                 html: `<div class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-extrabold border-2 border-white shadow-md flex items-center justify-center -translate-x-1/2 -translate-y-1/2">${index + 1}</div>`,
                 iconSize: [0, 0]
             });
-            L.marker([node.lat, node.lng], { icon, interactive: false }).addTo(selectedMarkersLayer);
+            const marker = L.marker([node.lat, node.lng], { icon, interactive: false }).addTo(selectedMarkersLayer);
+            marker.bindTooltip(`Tujuan #${index + 1}: ${node.name}`, {
+                permanent: true,
+                direction: "bottom",
+                offset: [0, 10],
+                className: "poi-label"
+            });
         });
     }
 
@@ -285,10 +288,11 @@ document.addEventListener("DOMContentLoaded", () => {
         const orderBadges = result.visitOrder
             .map((id, idx) => {
                 const name = graph.getNode(id).name;
-                const badge = idx === 0
-                    ? `<span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">START</span>`
-                    : `<span class="px-1.5 py-0.5 rounded bg-slate-700 text-white text-[10px] font-bold">${idx}</span>`;
-                return `<span class="inline-flex items-center gap-1 bg-slate-100 px-2 py-1 rounded-lg">${badge} <span>${name}</span></span>`;
+                if (idx === 0) {
+                    return `<span class="inline-flex items-center gap-1 bg-emerald-50 border border-emerald-200 px-2 py-1 rounded-lg"><span class="px-1.5 py-0.5 rounded bg-emerald-600 text-white text-[10px] font-bold">START</span> <span class="font-semibold text-slate-800">${name}</span></span>`;
+                }
+                const origStopNum = destinationIds.indexOf(id) + 1;
+                return `<span class="inline-flex items-center gap-1 bg-rose-50 border border-rose-200 px-2 py-1 rounded-lg"><span class="px-1.5 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">Tujuan #${origStopNum}</span> <span class="font-semibold text-slate-800">${name}</span></span>`;
             })
             .join(`<span class="text-slate-400 font-bold">→</span>`);
 
@@ -331,7 +335,14 @@ document.addEventListener("DOMContentLoaded", () => {
             : 0;
 
         const formatOrder = (order) =>
-            order.map((id) => graph.getNode(id).name).join(" → ");
+            order
+                .map((id, idx) => {
+                    const name = graph.getNode(id).name;
+                    if (idx === 0) return `START: ${name}`;
+                    const origStopNum = destinationIds.indexOf(id) + 1;
+                    return `Tujuan #${origStopNum}: ${name}`;
+                })
+                .join(" → ");
 
         const greedySegmentsHtml = greedyRes.segments
             .map((seg, i) => `
