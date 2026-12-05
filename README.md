@@ -1,6 +1,7 @@
 # AhmadMaps — Aplikasi Navigasi Multi-Tujuan (ITS & Surabaya Timur)
 
-**Disusun oleh:** Moh Luthfi Sandi Pradana (NRP: `5024251022`)
+**Disusun oleh:** Moh Luthfi Sandi Pradana (NRP: `5024251022`)  
+**Live Demo (GitHub Pages):** https://sandipradana469.github.io/AhmadMaps/
 
 Aplikasi web interaktif **Navigasi Multi-Tujuan** (mirip fitur *multi-stop* pada Grab/Gojek) berbasis graf jaringan jalan nyata di sekitar **Kampus ITS Sukolilo dan Surabaya Timur**. Dibangun menggunakan **HTML5, Tailwind CSS (CDN), Vanilla JavaScript, dan Leaflet.js (OpenStreetMap)** tanpa *build tools* sehingga dapat langsung dijalankan di browser maupun Live Server tanpa error CORS.
 
