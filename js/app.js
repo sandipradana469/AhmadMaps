@@ -228,6 +228,14 @@ document.addEventListener("DOMContentLoaded", () => {
     function renderSelectedMarkers() {
         selectedMarkersLayer.clearLayers();
 
+        const directions = ["top", "bottom", "right", "left"];
+        const offsets = {
+            top: [0, -12],
+            bottom: [0, 12],
+            right: [12, 0],
+            left: [-12, 0]
+        };
+
         if (startNodeId) {
             const node = graph.getNode(startNodeId);
             const icon = L.divIcon({
@@ -235,11 +243,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 html: `<div class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-extrabold border-2 border-white shadow-md whitespace-nowrap -translate-x-1/2 -translate-y-1/2">START</div>`,
                 iconSize: [0, 0]
             });
+            const dir = directions[0];
             const marker = L.marker([node.lat, node.lng], { icon, interactive: false }).addTo(selectedMarkersLayer);
             marker.bindTooltip(`START: ${node.name}`, {
                 permanent: true,
-                direction: "bottom",
-                offset: [0, 10],
+                direction: dir,
+                offset: offsets[dir],
                 className: "poi-label"
             });
         }
@@ -251,11 +260,12 @@ document.addEventListener("DOMContentLoaded", () => {
                 html: `<div class="w-6 h-6 rounded-full bg-rose-600 text-white text-xs font-extrabold border-2 border-white shadow-md flex items-center justify-center -translate-x-1/2 -translate-y-1/2">${index + 1}</div>`,
                 iconSize: [0, 0]
             });
+            const dir = directions[(index + 1) % directions.length];
             const marker = L.marker([node.lat, node.lng], { icon, interactive: false }).addTo(selectedMarkersLayer);
             marker.bindTooltip(`Tujuan #${index + 1}: ${node.name}`, {
                 permanent: true,
-                direction: "bottom",
-                offset: [0, 10],
+                direction: dir,
+                offset: offsets[dir],
                 className: "poi-label"
             });
         });
@@ -544,6 +554,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     function renderAdjacencyList() {
+        const heading = document.getElementById("adjacency-list-heading");
+        if (heading) {
+            heading.textContent = `Adjacency List (${graph.getAllNodes().length} Simpul)`;
+        }
         const container = document.getElementById("adjacency-list-container");
         const adjObj = graph.getAdjacencyListObject();
         let html = "";
