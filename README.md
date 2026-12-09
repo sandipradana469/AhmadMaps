@@ -67,13 +67,3 @@ AhmadMaps/
 
 ---
 
-## Cara Menjalankan Aplikasi
-
-Karena seluruh file JavaScript dimuat menggunakan tag `<script>` standar (bukan ES Module), aplikasi ini **bebas error CORS** dan dapat dijalankan dengan dua cara:
-
-1. **Buka Langsung di Browser:**
-   - Klik dua kali file `index.html` atau buka lewat browser (`File -> Open File`).
-   - Pastikan perangkat terhubung ke internet untuk memuat tile OpenStreetMap, Tailwind CSS CDN, dan Leaflet.js CDN.
-2. **Menggunakan Live Server (VS Code):**
-   - Buka folder `AhmadMaps` di VS Code.
-   - Klik kanan pada `index.html` lalu pilih **Open with Live Server**.
