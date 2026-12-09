@@ -9,11 +9,10 @@ Aplikasi web interaktif **Navigasi Multi-Tujuan** (mirip fitur *multi-stop* pada
 
 ## Demo & Simulasi Interaktif
 
-> **Catatan:** Sematkan rekaman video atau GIF simulasi penggunaan aplikasi pada bagian di bawah ini sebelum *push* ke GitHub.
+https://github.com/sandipradana469/AhmadMaps/raw/main/simulasi%20video.mp4
 
-![Simulasi Navigasi Multi-Tujuan AhmadMaps](D:/Strukdat/AhmadMaps/simulasi_video)
-
-*(Ganti path di atas dengan file GIF/video demo Anda, misalnya `assets/demo-simulasi.gif` atau tautan video YouTube/Drive).*
+> Jika pemutar video tidak muncul otomatis, klik tautan berikut untuk memutar atau mengunduh video simulasi:  
+> 🎬 **[Tonton Video Simulasi Aplikasi (`simulasi video.mp4`)](./simulasi%20video.mp4)**
 
 ---
 
