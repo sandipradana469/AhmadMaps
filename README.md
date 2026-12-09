@@ -9,12 +9,13 @@ Aplikasi web interaktif **Navigasi Multi-Tujuan** (mirip fitur *multi-stop* pada
 
 ## Demo & Simulasi Interaktif
 
-https://github.com/sandipradana469/AhmadMaps/raw/main/simulasi%20video.mp4
 
-> Jika pemutar video tidak muncul otomatis, klik tautan berikut untuk memutar atau mengunduh video simulasi:  
-> 🎬 **[Tonton Video Simulasi Aplikasi (`simulasi video.mp4`)](./simulasi%20video.mp4)**
 
----
+https://github.com/user-attachments/assets/37c7e422-402a-44a1-979c-e6d3536a9d54
+
+
+
+
 
 ## Fitur Utama
 
