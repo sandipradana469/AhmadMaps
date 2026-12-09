@@ -1,34 +1,10 @@
-/**
- * Implementasi Algoritma Traversal & Navigasi Graf
- * -----------------------------------------------
- * File ini mengimplementasikan:
- * 1. bfs(graph, startId)                       -> Penelusuran Breadth-First Search menggunakan Queue.
- * 2. dfs(graph, startId)                       -> Penelusuran Depth-First Search menggunakan Stack.
- * 3. dijkstra(graph, startId, endId)           -> Pencarian jalur terpendek menggunakan MinHeap.
- * 4. routeInOrder(graph, startId, destIds)     -> Mode 1: Rute multi-tujuan sesuai urutan input pengguna.
- * 5. routeGreedy(graph, startId, destIds)      -> Mode 2: Rute multi-tujuan otomatis (Greedy Nearest Neighbor).
- */
-
-/**
- * Mencari informasi edge (bobot & nama jalan) antara dua simpul yang bertetangga langsung.
- * @param {Graph} graph
- * @param {string} fromId
- * @param {string} toId
- * @returns {{weight: number, roadName: string}}
- */
 function _findEdgeInfo(graph, fromId, toId) {
     const neighbors = graph.getNeighbors(fromId);
     const edge = neighbors.find((n) => n.to === toId);
     return edge ? { weight: edge.weight, roadName: edge.roadName || "-" } : { weight: 0, roadName: "-" };
 }
 
-/**
- * 1. BREADTH-FIRST SEARCH (BFS)
- * Menelusuri graf lapis demi lapis (level-order) menggunakan Queue (FIFO).
- * @param {Graph} graph - Instance graf.
- * @param {string} startId - ID simpul awal.
- * @returns {{order: string[], treeEdges: Array, steps: Array}}
- */
+// Traversal BFS lapis demi lapis menggunakan Queue
 function bfs(graph, startId) {
     if (!graph.hasNode(startId)) {
         throw new Error(`Simpul awal tidak ditemukan: ${startId}`);
@@ -76,13 +52,7 @@ function bfs(graph, startId) {
     return { order, treeEdges, steps };
 }
 
-/**
- * 2. DEPTH-FIRST SEARCH (DFS)
- * Menelusuri graf sedalam mungkin sebelum melakukan backtrack menggunakan Stack (LIFO).
- * @param {Graph} graph - Instance graf.
- * @param {string} startId - ID simpul awal.
- * @returns {{order: string[], treeEdges: Array, steps: Array}}
- */
+// Traversal DFS sedalam mungkin menggunakan Stack
 function dfs(graph, startId) {
     if (!graph.hasNode(startId)) {
         throw new Error(`Simpul awal tidak ditemukan: ${startId}`);
@@ -117,7 +87,7 @@ function dfs(graph, startId) {
         const neighbors = graph.getNeighbors(currentId);
         const pushedNeighbors = [];
 
-        // Iterasi terbalik agar tetangga pertama di Adjacency List berada di puncak stack
+        // Push terbalik supaya tetangga pertama di Adjacency List keluar duluan dari stack
         for (let i = neighbors.length - 1; i >= 0; i--) {
             const neighbor = neighbors[i];
             if (!visited.has(neighbor.to)) {
@@ -138,23 +108,7 @@ function dfs(graph, startId) {
     return { order, treeEdges, steps };
 }
 
-/**
- * 3. ALGORITMA DIJKSTRA (Menggunakan MinHeap)
- * Menghitung jalur terpendek dari startId ke endId (atau ke seluruh simpul jika endId = null).
- * Tidak menggunakan Array.sort() di dalam loop; pemilihan simpul minimum murni via MinHeap.
- *
- * @param {Graph} graph - Instance graf.
- * @param {string} startId - ID simpul awal.
- * @param {string|null} [endId=null] - ID simpul tujuan (opsional; null untuk Shortest Path Tree penuh).
- * @returns {{
- *   distance: number,
- *   path: string[],
- *   treeEdges: Array,
- *   steps: Array,
- *   distances: Object,
- *   prev: Object
- * }}
- */
+// Dijkstra pakai MinHeap; kalau endId = null, hitung Shortest Path Tree ke semua simpul
 function dijkstra(graph, startId, endId = null) {
     if (!graph.hasNode(startId)) {
         throw new Error(`Simpul awal tidak ditemukan: ${startId}`);
@@ -180,7 +134,7 @@ function dijkstra(graph, startId, endId = null) {
     while (!minHeap.isEmpty()) {
         const { nodeId: currentId, priority: currentDist } = minHeap.pop();
 
-        // Abaikan entri usang di heap jika simpul sudah difinalisasi
+        // Lewati entri lama di heap jika simpul sudah difinalisasi
         if (visited.has(currentId)) {
             continue;
         }
@@ -188,7 +142,6 @@ function dijkstra(graph, startId, endId = null) {
 
         const relaxedNeighbors = [];
 
-        // Jika endId ditentukan dan sudah tercapai, catat langkah terakhir lalu hentikan pencarian
         if (endId !== null && currentId === endId) {
             steps.push({
                 step: steps.length + 1,
@@ -202,6 +155,7 @@ function dijkstra(graph, startId, endId = null) {
             break;
         }
 
+        // Relaksasi semua tetangga yang belum difinalisasi
         const neighbors = graph.getNeighbors(currentId);
         for (const neighbor of neighbors) {
             if (visited.has(neighbor.to)) {
@@ -233,7 +187,7 @@ function dijkstra(graph, startId, endId = null) {
         });
     }
 
-    // Rekonstruksi jalur terpendek jika endId diberikan
+    // Susun ulang jalur terpendek dari endId mundur ke startId lewat prev[]
     const path = [];
     let finalDistance = 0;
 
@@ -248,7 +202,7 @@ function dijkstra(graph, startId, endId = null) {
         }
     }
 
-    // Bangun daftar edge Shortest Path Tree (SPT) dari tabel prev[]
+    // Bangun daftar edge Shortest Path Tree dari tabel prev[]
     const treeEdges = [];
     for (const [nodeId, parentId] of Object.entries(prev)) {
         if (parentId !== null) {
@@ -273,12 +227,6 @@ function dijkstra(graph, startId, endId = null) {
     };
 }
 
-/**
- * Helper internal untuk mengubah daftar simpul path menjadi rincian segmen ruas jalan.
- * @param {Graph} graph
- * @param {string[]} path
- * @returns {Array<{from: string, to: string, fromName: string, toName: string, roadName: string, weight: number}>}
- */
 function _buildPathSegments(graph, path) {
     const segments = [];
     for (let i = 0; i < path.length - 1; i++) {
@@ -297,23 +245,7 @@ function _buildPathSegments(graph, path) {
     return segments;
 }
 
-/**
- * 4. MODE 1: RUTE SESUAI URUTAN (In-Order Multi-Stop)
- * Menghitung rute terpendek antar-titik sesuai urutan klik/input pengguna menggunakan Dijkstra.
- *
- * @param {Graph} graph - Instance graf.
- * @param {string} startId - ID titik awal (jemput).
- * @param {string[]} destinationIds - Array ID titik tujuan sesuai urutan pengguna.
- * @returns {{
- *   mode: string,
- *   visitOrder: string[],
- *   destinationOrder: string[],
- *   fullPath: string[],
- *   segments: Array,
- *   legs: Array,
- *   totalDistance: number
- * }}
- */
+// Mode 1: Hitung rute Dijkstra secara berantai sesuai urutan klik pengguna
 function routeInOrder(graph, startId, destinationIds) {
     const visitOrder = [startId];
     const destinationOrder = [];
@@ -330,7 +262,7 @@ function routeInOrder(graph, startId, destinationIds) {
             throw new Error(`Tidak ada rute yang menghubungkan ${currentId} ke ${destId}`);
         }
 
-        // Gabungkan path tanpa menduplikasi simpul penghubung
+        // Lewati indeks 0 agar simpul penghubung antar-segmen tidak dobel
         for (let i = 1; i < result.path.length; i++) {
             fullPath.push(result.path[i]);
         }
@@ -364,24 +296,7 @@ function routeInOrder(graph, startId, destinationIds) {
     };
 }
 
-/**
- * 5. MODE 2: RUTE OTOMATIS / GREEDY ALGORITHM (Nearest Neighbor)
- * Mengabaikan urutan input pengguna; dari posisi saat ini selalu memilih
- * titik tujuan yang memiliki jarak Dijkstra terpendek hingga semua tujuan dikunjungi.
- *
- * @param {Graph} graph - Instance graf.
- * @param {string} startId - ID titik awal (jemput).
- * @param {string[]} destinationIds - Array ID titik tujuan yang harus dikunjungi.
- * @returns {{
- *   mode: string,
- *   visitOrder: string[],
- *   destinationOrder: string[],
- *   fullPath: string[],
- *   segments: Array,
- *   legs: Array,
- *   totalDistance: number
- * }}
- */
+// Mode 2: Greedy Nearest Neighbor — selalu pilih tujuan terdekat dari posisi saat ini
 function routeGreedy(graph, startId, destinationIds) {
     const unvisited = new Set(destinationIds);
     const visitOrder = [startId];
@@ -397,7 +312,7 @@ function routeGreedy(graph, startId, destinationIds) {
         let bestDestId = null;
         let bestResult = null;
 
-        // Evaluasi jarak Dijkstra dari posisi saat ini ke setiap tujuan yang belum dikunjungi
+        // Cari tujuan yang belum dikunjungi dengan jarak Dijkstra terpendek
         for (const candidateId of unvisited) {
             const result = dijkstra(graph, currentId, candidateId);
             if (result.distance < (bestResult ? bestResult.distance : Infinity)) {

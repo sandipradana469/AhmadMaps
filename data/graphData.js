@@ -1,14 +1,7 @@
-/**
- * Dataset Graf Jaringan Jalan & Gedung Terkurasi: Kampus ITS & Surabaya Timur
- * --------------------------------------------------------------------------
- * Berisi 26 simpul strategis (gedung utama ITS, landmark sekitar, serta
- * persimpangan/waypoint jalan raya) dengan koordinat asli OpenStreetMap
- * dan bobot jarak nyata (km) yang terhubung dua arah tanpa rute memutar.
- */
+// Dataset graf jaringan jalan Kampus ITS & Surabaya Timur (26 simpul, jarak dalam km)
 
 const GRAPH_DATA = {
     nodes: [
-        // --- Kawasan Kampus ITS (Utara, Tengah, Timur, Selatan) ---
         { id: "bundaran_its", name: "Bundaran ITS (Gerbang Utama)", category: "Landmark", lat: -7.279058, lng: 112.790199 },
         { id: "graha_its", name: "Graha Sepuluh Nopember ITS", category: "Gedung ITS", lat: -7.276927, lng: 112.791511 },
         { id: "pens", name: "Kampus PENS", category: "Kampus", lat: -7.276421, lng: 112.794367 },
@@ -26,14 +19,12 @@ const GRAPH_DATA = {
         { id: "stadion_its", name: "Stadion ITS", category: "Gedung ITS", lat: -7.285406, lng: 112.791831 },
         { id: "asrama_its", name: "Asrama Mahasiswa ITS", category: "Gedung ITS", lat: -7.289022, lng: 112.790419 },
 
-        // --- Landmark Sekitar Surabaya Timur ---
         { id: "galaxy_mall", name: "Galaxy Mall Surabaya", category: "Pusat Belanja", lat: -7.275490, lng: 112.781291 },
         { id: "rsud_haji", name: "RSUD Haji Surabaya", category: "Fasilitas Umum", lat: -7.282813, lng: 112.779829 },
         { id: "kampus_c_unair", name: "Kampus C Unair", category: "Kampus", lat: -7.266296, lng: 112.785965 },
         { id: "pasar_keputih", name: "Pasar Keputih", category: "Fasilitas Umum", lat: -7.291200, lng: 112.801200 },
         { id: "pakuwon_city", name: "Pakuwon City Mall", category: "Pusat Belanja", lat: -7.275715, lng: 112.805023 },
 
-        // --- Titik Belokan / Persimpangan Jalan (Waypoints) ---
         { id: "simpang_merr_kertajaya", name: "Simpang MERR – Kertajaya Indah", category: "Persimpangan", lat: -7.280503, lng: 112.780962 },
         { id: "simpang_merr_dharmahusada", name: "Simpang MERR – Dharmahusada", category: "Persimpangan", lat: -7.272862, lng: 112.781723 },
         { id: "simpang_merr_arif", name: "Simpang MERR – Arief Rahman Hakim", category: "Persimpangan", lat: -7.289500, lng: 112.780706 },
@@ -42,7 +33,6 @@ const GRAPH_DATA = {
     ],
 
     edges: [
-        // --- Jaringan Internal Kampus ITS (Terhubung Langsung Dua Arah) ---
         { from: "bundaran_its", to: "graha_its", weight: 0.28, roadName: "Jl. Raya ITS (Utara)" },
         { from: "bundaran_its", to: "manarul_ilmi", weight: 0.49, roadName: "Jl. Raya ITS (Tengah)" },
         { from: "bundaran_its", to: "stadion_its", weight: 0.73, roadName: "Jl. Olahraga ITS" },

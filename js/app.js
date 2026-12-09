@@ -1,15 +1,6 @@
-/**
- * Aplikasi Utama AhmadMaps (Navigasi Multi-Tujuan)
- * ------------------------------------------------
- * Menghubungkan dataset graf, struktur data manual, dan algoritma navigasi
- * ke antarmuka peta interaktif Leaflet.js serta 4 tab visualisasi EAS.
- */
-
 document.addEventListener("DOMContentLoaded", () => {
-    // Bangun instance Graph dari dataset GRAPH_DATA
     const graph = Graph.fromData(GRAPH_DATA);
 
-    // State aplikasi utama (Tab Simulasi Navigasi)
     let startNodeId = null;
     let destinationIds = [];
     const MAX_DESTINATIONS = 6;
@@ -18,16 +9,12 @@ document.addEventListener("DOMContentLoaded", () => {
     let animationTimer = null;
     let courierMarker = null;
 
-    // Layer grup Leaflet agar mudah dibersihkan saat reset
     let map = null;
     let baseEdgesLayer = null;
     let baseNodesLayer = null;
     let routeLinesLayer = null;
     let selectedMarkersLayer = null;
 
-    // =========================================================================
-    // 1. INISIALISASI NAVIGASI 4 TAB
-    // =========================================================================
     const tabButtons = document.querySelectorAll(".tab-btn");
     const tabPanels = document.querySelectorAll(".tab-panel");
 
@@ -52,9 +39,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     });
 
-    // =========================================================================
-    // 2. INISIALISASI PETA LEAFLET & GRAF JALAN
-    // =========================================================================
     function initMap() {
         map = L.map("map").setView([-7.2835, 112.7945], 15);
 
@@ -71,14 +55,10 @@ document.addEventListener("DOMContentLoaded", () => {
         renderBaseGraphOnMap();
     }
 
-    /**
-     * Menggambar seluruh ruas jalan (edges) dan simpul (nodes) ke atas peta Leaflet.
-     */
     function renderBaseGraphOnMap() {
         baseEdgesLayer.clearLayers();
         baseNodesLayer.clearLayers();
 
-        // Gambar garis jaringan jalan dasar (tipis semi-transparan agar peta tetap bersih)
         for (const edge of GRAPH_DATA.edges) {
             const fromNode = graph.getNode(edge.from);
             const toNode = graph.getNode(edge.to);
@@ -99,7 +79,7 @@ document.addEventListener("DOMContentLoaded", () => {
             polyline.addTo(baseEdgesLayer);
         }
 
-        // Gambar titik simpul: tampilkan nama hanya saat hover (permanent: false) agar tidak bertumpuk
+        // Tooltip nama lokasi hanya muncul saat hover supaya peta tidak penuh tulisan
         for (const node of graph.getAllNodes()) {
             const isBuilding = node.category !== "Persimpangan";
 
@@ -122,18 +102,15 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    // =========================================================================
-    // 3. INTERAKSI KLIK SIMPUL (START & MULTI-STOP TUJUAN)
-    // =========================================================================
     function handleNodeClick(nodeId) {
         stopCourierAnimation();
 
         if (!startNodeId) {
             startNodeId = nodeId;
         } else if (nodeId === startNodeId) {
-            return; // Titik awal sudah dipilih
+            return;
         } else if (destinationIds.includes(nodeId)) {
-            return; // Tujuan sudah ada di daftar
+            return;
         } else {
             if (destinationIds.length >= MAX_DESTINATIONS) {
                 alert(`Maksimal ${MAX_DESTINATIONS} titik tujuan telah tercapai.`);
@@ -142,7 +119,6 @@ document.addEventListener("DOMContentLoaded", () => {
             destinationIds.push(nodeId);
         }
 
-        // Hapus garis rute lama jika daftar titik berubah
         routeLinesLayer.clearLayers();
         activeRoute = null;
         document.getElementById("btn-animate").disabled = true;
@@ -203,7 +179,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         box.innerHTML = html;
 
-        // Pasang event listener hapus per tujuan
         box.querySelectorAll(".remove-stop-btn").forEach((btn) => {
             btn.addEventListener("click", () => removeDestination(btn.dataset.removeId));
         });
@@ -222,9 +197,7 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     }
 
-    /**
-     * Menampilkan marker khusus START (hijau) dan nomor urut tujuan (merah 1, 2, 3...).
-     */
+    // Arah tooltip bergantian supaya label titik yang berdekatan tidak bertumpuk
     function renderSelectedMarkers() {
         selectedMarkersLayer.clearLayers();
 
@@ -271,9 +244,6 @@ document.addEventListener("DOMContentLoaded", () => {
         });
     }
 
-    // =========================================================================
-    // 4. PENGGAMBARAN RUTE, PERBANDINGAN & ANIMASI KURIR
-    // =========================================================================
     function pathToLatLngs(path) {
         return path.map((nodeId) => {
             const n = graph.getNode(nodeId);
@@ -401,7 +371,6 @@ document.addEventListener("DOMContentLoaded", () => {
         `;
     }
 
-    // Event tombol mode rute
     document.getElementById("btn-in-order").addEventListener("click", () => {
         stopCourierAnimation();
         routeLinesLayer.clearLayers();
@@ -428,7 +397,7 @@ document.addEventListener("DOMContentLoaded", () => {
         const inOrderRes = routeInOrder(graph, startNodeId, destinationIds);
         const greedyRes = routeGreedy(graph, startNodeId, destinationIds);
 
-        // Gambar rute biru lebih tebal & transparan di bawah, rute Greedy oranye di atas
+        // Gambar rute biru lebih tebal di bawah supaya kedua jalur tetap terlihat saat tumpang tindih
         drawRoutePolyline(inOrderRes.fullPath, "#2563eb", 8, 0.5);
         drawRoutePolyline(greedyRes.fullPath, "#f59e0b", 4.5, 0.95);
 
@@ -437,7 +406,6 @@ document.addEventListener("DOMContentLoaded", () => {
         renderComparisonResult(inOrderRes, greedyRes);
     });
 
-    // Animasi Simulasi Kurir menyusuri rute aktif
     function stopCourierAnimation() {
         if (animationTimer) {
             clearInterval(animationTimer);
@@ -500,7 +468,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }, 40);
     });
 
-    // Tombol Reset
     document.getElementById("btn-reset").addEventListener("click", () => {
         stopCourierAnimation();
         startNodeId = null;
@@ -518,9 +485,6 @@ document.addEventListener("DOMContentLoaded", () => {
         updateSelectionUI();
     });
 
-    // =========================================================================
-    // 5. TAB 2: GRAPH (ADJACENCY LIST, BFS & DFS)
-    // =========================================================================
     function populateNodeSelects() {
         const nodes = graph.getAllNodes();
         const selects = [
@@ -547,7 +511,6 @@ document.addEventListener("DOMContentLoaded", () => {
             });
         });
 
-        // Default pilihan tujuan Dijkstra agar langsung informatif
         if (nodes.length > 1) {
             document.getElementById("dijkstra-end-select").value = nodes[nodes.length - 1].id;
         }
@@ -586,7 +549,6 @@ document.addEventListener("DOMContentLoaded", () => {
         const bfsRes = bfs(graph, startId);
         const dfsRes = dfs(graph, startId);
 
-        // Render urutan BFS
         document.getElementById("bfs-order-box").innerHTML = `
             <p class="font-bold text-blue-900 mb-1">Urutan Kunjungan (${bfsRes.order.length} Simpul):</p>
             <p class="text-blue-800 leading-relaxed">${bfsRes.order.map((id, i) => `<span class="font-semibold">${i + 1}. ${id}</span>`).join(" → ")}</p>
@@ -604,7 +566,6 @@ document.addEventListener("DOMContentLoaded", () => {
             )
             .join("");
 
-        // Render urutan DFS
         document.getElementById("dfs-order-box").innerHTML = `
             <p class="font-bold text-purple-900 mb-1">Urutan Kunjungan (${dfsRes.order.length} Simpul):</p>
             <p class="text-purple-800 leading-relaxed">${dfsRes.order.map((id, i) => `<span class="font-semibold">${i + 1}. ${id}</span>`).join(" → ")}</p>
@@ -625,14 +586,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("btn-run-traversal").addEventListener("click", renderTraversal);
 
-    // =========================================================================
-    // 6. TAB 3: TREE (SHORTEST PATH TREE)
-    // =========================================================================
     function renderShortestPathTree() {
         const rootId = document.getElementById("tree-start-select").value;
         const sptResult = dijkstra(graph, rootId, null);
 
-        // Bangun peta parent -> array of child edges
         const childrenMap = {};
         for (const edge of sptResult.treeEdges) {
             if (!childrenMap[edge.from]) {
@@ -677,7 +634,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
         document.getElementById("spt-hierarchy-container").innerHTML = buildTreeHtml(rootId);
 
-        // Tabel Tree Edges
         const rows = sptResult.treeEdges
             .map(
                 (e, idx) => `
@@ -712,9 +668,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("btn-build-tree").addEventListener("click", renderShortestPathTree);
 
-    // =========================================================================
-    // 7. TAB 4: TABEL LANGKAH DIJKSTRA
-    // =========================================================================
     function renderDijkstraTable() {
         const startId = document.getElementById("dijkstra-start-select").value;
         const endId = document.getElementById("dijkstra-end-select").value || null;
@@ -738,7 +691,7 @@ document.addEventListener("DOMContentLoaded", () => {
                           .join("")
                     : `<span class="text-slate-400 italic">Tidak ada relaksasi</span>`;
 
-                // Tampilkan hanya simpul dengan jarak terhingga agar tabel ringkas dan mudah dibaca
+                // Filter jarak yang sudah terhingga saja supaya tabel tidak kepanjangan
                 const finiteDists = Object.entries(step.distances)
                     .filter(([, d]) => d !== Infinity)
                     .map(([id, d]) => {
@@ -771,9 +724,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     document.getElementById("btn-run-dijkstra-table").addEventListener("click", renderDijkstraTable);
 
-    // =========================================================================
-    // 8. BOOTSTRAP AWAL APLIKASI
-    // =========================================================================
     initMap();
     populateNodeSelects();
     renderAdjacencyList();
